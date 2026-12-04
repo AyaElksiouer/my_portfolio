@@ -155,6 +155,14 @@ nav ul{display:none}.wrap{padding:0 1.3rem}
 .pc-top{height:300px;position:relative;overflow:hidden}
 .pc-top .phone{position:absolute;top:18px;left:50%;margin-left:-125px;transform:scale(.52);transform-origin:top center}
 .pc-top .status{position:absolute;top:.9rem;right:.9rem;z-index:4;margin:0}
+.pc-top.lt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.lt .mark{position:relative;z-index:2;width:150px;height:150px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.28));transition:transform .35s}
+.lt .mark svg,.lt .ghost svg{width:100%;height:100%;display:block}
+.lt .wm{position:relative;z-index:2;font:800 2.5rem/1 var(--d);letter-spacing:-.03em}
+.lt .ghost{position:absolute;z-index:1;width:420px;height:420px;right:-110px;bottom:-130px;opacity:.07;transform:rotate(-12deg)}
+.pc:hover .lt .mark{transform:scale(1.07) rotate(-3deg)}
+.pc-top .icon{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;transition:transform .4s}
+.pc:hover .icon{transform:scale(1.05)}
 .pc-body{padding:1.4rem;display:flex;flex-direction:column;flex:1}
 .pc-body h3{font-size:1.7rem}
 .pc-body .kind{color:var(--peri);font-weight:600;font-size:.88rem;margin:.2rem 0 .7rem;opacity:1}
@@ -230,28 +238,32 @@ nav ul{display:none}.wrap{padding:0 1.3rem}
 <script>
 const cover=n=>`<img class="cov" src="img/${n}_1.jpg" alt="${n} app screen"/>`;
 const screens={trackgo:cover('trackgo'),luma:cover('luma'),safeway:cover('safeway')};
+const logos={
+trackgo:`<svg viewBox="0 0 120 120" role="img" aria-label="TrackGo logo"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f2653a"/></linearGradient></defs><path d="M12 104C34 118 58 96 82 106c8 3.500 16 3 26-4" fill="none" stroke="#6f9bff" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="1 9"/><circle cx="108" cy="102" r="7" fill="#4f7cff"/><circle cx="108" cy="102" r="2.800" fill="#fff"/><path d="M58 8C39 8 24 23 24 42c0 25 34 58 34 58s34-33 34-58C92 23 77 8 58 8z" fill="url(#tg1)"/><circle cx="58" cy="42" r="15" fill="#0e1a33"/><path d="M51 42l5 5 9-11" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+luma:`<svg viewBox="0 0 120 120" role="img" aria-label="LUMA logo"><circle cx="60" cy="60" r="54" fill="#4a342e"/><circle cx="54" cy="62" r="29" fill="#F6E9DA"/><circle cx="68" cy="52" r="26" fill="#4a342e"/><path d="M86 26l3.200 8.800L98 38l-8.800 3.200L86 50l-3.200-8.800L74 38l8.800-3.200z" fill="#F6E9DA"/><circle cx="92" cy="70" r="2.800" fill="#d9b99b"/><circle cx="80" cy="90" r="2" fill="#d9b99b"/></svg>`,
+safeway:`<svg viewBox="0 0 120 120" role="img" aria-label="SafeWay logo"><defs><radialGradient id="sg1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8FF0CF" stop-opacity=".55"/><stop offset="1" stop-color="#8FF0CF" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="64" r="56" fill="url(#sg1)"/><path d="M45 32C45 12 75 12 75 32" fill="none" stroke="#8FF0CF" stroke-width="5" stroke-linecap="round"/><path d="M40 36h40l-7 11H47z" fill="#8FF0CF"/><rect x="46" y="46" width="28" height="44" rx="9" fill="#0b2a21" stroke="#8FF0CF" stroke-width="4.500"/><ellipse cx="60" cy="68" rx="7" ry="14" fill="#eafff6"/><rect x="42" y="91" width="36" height="9" rx="4.500" fill="#8FF0CF"/></svg>`};
 const P=[
 {id:'trackgo',cls:'p1',name:'TrackGo',kind:'Delivery Tracking Application',status:'Android app',short:'Follow deliveries in real time on a map. Drivers update statuses, scan QR codes and work in French, English or Arabic, in light or dark mode.',
 intro:'TrackGo lets users follow their orders and see the progress of each delivery in real time. It also gives delivery drivers the tools to manage and update their deliveries.',
 features:['Delivery tracking displayed on a map','Delivery driver geolocation','Order status updates','Delivery history','Delivery details and the different delivery statuses','Editable driver profile','QR Code generation and scanning','Multilingual interface: French, English and Arabic','Light and dark mode'],
 tech:['Kotlin','XML','Android Studio','Google Maps','Google Play Services Location','ZXing','Material Design'],
-role:'Designed and developed the Android application: created the interfaces, integrated geolocation, implemented delivery management and built the app’s features.',c:'#5B5BF0'},
+role:'Designed and developed the Android application: created the interfaces, integrated geolocation, implemented delivery management and built the app’s features.',c:'#0e1a33',bg:'linear-gradient(145deg,#0e1a33,#1a2f5a)',fg:'#ffffff'},
 {id:'luma',cls:'p2 rev',name:'LUMA',kind:'Sleep Tracking Application',status:'Android app',short:'A calm sleep tracker. Record your sessions and get a Sleep Score out of 100, based on how long and how regularly you sleep.',
 intro:'LUMA helps users understand their sleep habits and improve their regularity, with a simple, pleasant and intuitive experience around wellbeing.',
 features:['Custom splash screen and onboarding','User authentication with Firebase Authentication','User profile management','Recording and tracking of sleep sessions','Sleep Score out of 100: sleep duration (60 points) + sleep regularity (40 points)','Local data storage with Room Database','Simplified MVVM architecture with Repository and ViewModel'],
 tech:['Kotlin','XML','Android Studio','ViewBinding','Firebase Authentication','Room Database','MVVM','Coroutines'],
-role:'Designed the application, built the interfaces, set up the MVVM architecture, managed the local database and developed the sleep score calculation.',c:'#1a1750'},
+role:'Designed the application, built the interfaces, set up the MVVM architecture, managed the local database and developed the sleep score calculation.',c:'#4a342e',bg:'linear-gradient(145deg,#F8EDE0,#EBD3BC)',fg:'#4a342e'},
 {id:'safeway',cls:'p3',name:'SafeWay',kind:'Personal Safety Application',status:'Android app',short:'A personal safety app: hold the SOS button to alert your trusted contacts by SMS with your location, share trips with automatic check-ins, verify a ride with a plate photo, or trigger a fake call.',
 intro:'SafeWay helps users feel safer when they travel. It is built around a circle of trusted contacts, an SOS button that works even without internet through SMS, and tools to share a trip and check a ride before getting in.',
 features:['SOS button activated by a long press, with a countdown before the alert is sent','Emergency SMS to trusted contacts with the GPS position','Trusted contacts management (Circle)','Trip sharing with a timer and automatic check-ins (“Are you okay?”)','Ride Check: photo of the license plate, driver name and transport type shared with the circle','Fake call to leave an uncomfortable situation','Safety check of permissions, location, contacts and battery','Emergency numbers by country','Firebase Authentication and Cloud Firestore','Local Room database and MVVM architecture','Modern interface with a custom visual identity'],
 tech:['Kotlin','XML','Android Studio','Firebase Authentication','Cloud Firestore','Room Database','CameraX','Google Maps','ViewBinding','LiveData','Coroutines','MVVM'],
-role:'Designed and developed the Android application, created the visual identity, organized the project architecture and integrated the Firebase services and safety features.',c:'#c8326b'}];
+role:'Designed and developed the Android application, created the visual identity, organized the project architecture and integrated the Firebase services and safety features.',c:'#0b2a21',bg:'linear-gradient(145deg,#06130f,#0f3a2c)',fg:'#ffffff'}];
 /* ADD YOUR MEDIA: shots:['img/a.png'], video:'video/a.mp4', links:{GitHub:'https://...'} */
 const sh=(k,n)=>Array.from({length:n},(_,i)=>`img/${k}_${i+1}.jpg`);
 const M={trackgo:{shots:sh('trackgo',5),video:'video/trackgo.mp4',links:{}},luma:{shots:sh('luma',6),video:'video/luma.mp4',links:{}},safeway:{shots:sh('safeway',6),video:'video/safeway.mp4',links:{}}};
 const chips=a=>a.map(t=>`<span class="chip">${t}</span>`).join(''),tg=a=>`<div class="tg">${a.map(t=>`<span>${t}</span>`).join('')}</div>`,ul=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
 document.getElementById('projList').innerHTML=`<section style="padding:5rem 0"><div class="wrap"><h2 class="sec-h">Featured projects</h2><p class="sec-p">Three Android apps, each built around a real need. Open a project for its full story.</p>
-<div class="cards">`+P.map(p=>`<article class="pc"><div class="pc-top" style="background:${p.c}"><span class="status">${p.status}</span><div class="phone"><div class="screen"><div class="on" style="padding:0;display:flex">${screens[p.id]}</div></div></div></div>
+<div class="cards">`+P.map(p=>`<article class="pc"><div class="pc-top lt" style="background:${p.bg};color:${p.fg}"><span class="status">${p.status}</span><img class="icon" src="img/${p.id}_icon.png" alt="${p.name} icon" onerror="this.remove()"/><div class="ghost" aria-hidden="true">${logos[p.id]}</div><div class="mark">${logos[p.id]}</div><span class="wm">${p.name}</span></div>
 <div class="pc-body"><h3>${p.name}</h3><p class="kind">${p.kind}</p><p class="d">${p.short}</p><div class="tg">${p.tech.slice(0,4).map(t=>`<span>${t}</span>`).join('')}<span>+${p.tech.length-4}</span></div><button class="btn btn-i" onclick="openP('${p.id}')">View details</button></div></article>`).join('')+`</div></div></section>`;
 const hs=document.getElementById('heroScreen'),sw=document.getElementById('heroSwitch');
 hs.innerHTML=P.map((p,i)=>`<div class="${i?'':'on'}" style="padding:0">${screens[p.id]}</div>`).join('');
