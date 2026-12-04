@@ -248,7 +248,7 @@ tech:['Kotlin','XML','Android Studio','Firebase Authentication','Cloud Firestore
 role:'Designed and developed the Android application, created the visual identity, organized the project architecture and integrated the Firebase services and safety features.',c:'#c8326b'}];
 /* ADD YOUR MEDIA: shots:['img/a.png'], video:'video/a.mp4', links:{GitHub:'https://...'} */
 const sh=(k,n)=>Array.from({length:n},(_,i)=>`img/${k}_${i+1}.jpg`);
-const M={trackgo:{shots:sh('trackgo',5),video:'video/trackgo.mp4',links:{}},luma:{shots:sh('luma',6),video:'',links:{}},safeway:{shots:sh('safeway',6),video:'video/safeway.mp4',links:{}}};
+const M={trackgo:{shots:sh('trackgo',5),video:'video/trackgo.mp4',links:{}},luma:{shots:sh('luma',6),video:'video/luma.mp4',links:{}},safeway:{shots:sh('safeway',6),video:'video/safeway.mp4',links:{}}};
 const chips=a=>a.map(t=>`<span class="chip">${t}</span>`).join(''),tg=a=>`<div class="tg">${a.map(t=>`<span>${t}</span>`).join('')}</div>`,ul=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
 document.getElementById('projList').innerHTML=`<section style="padding:5rem 0"><div class="wrap"><h2 class="sec-h">Featured projects</h2><p class="sec-p">Three Android apps, each built around a real need. Open a project for its full story.</p>
 <div class="cards">`+P.map(p=>`<article class="pc"><div class="pc-top" style="background:${p.c}"><span class="status">${p.status}</span><div class="phone"><div class="screen"><div class="on" style="padding:0;display:flex">${screens[p.id]}</div></div></div></div>
